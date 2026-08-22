@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Teleprompter</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #000;
+      color: #fff;
+      font-family: -apple-system, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    #controls {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #111;
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      z-index: 20;
+      border-bottom: 1px solid #333;
+      font-size: 14px;
+    }
+
+    #controls button,
+    #controls select {
+      background: #2a2a2a;
+      color: #fff;
+      border: 1px solid #444;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #controls button:active {
+      background: #3a3a3a;
+    }
+
+    #controls label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    input[type=range] {
+      width: 100px;
+    }
+
+    #mirrorBtn.active {
+      background: #4a4a2a;
+    }
+
+    /* Menu overlay */
+    #menu {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #000;
+      z-index: 15;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    #menu h1 {
+      font-size: 22px;
+      color: #aaa;
+      margin-bottom: 20px;
+    }
+
+    .group-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #666;
+      margin: 24px 0 8px 0;
+    }
+
+    .group-title:first-child {
+      margin-top: 0;
+    }
+
+    .script-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #fff;
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .script-item.sub {
+      margin-left: 24px;
+      width: calc(100% - 24px);
+      font-size: 16px;
+      background: #161616;
+    }
+
+    .script-item:hover {
+      background: #2a2a2a;
+    }
+
+    #menu .err {
+      color: #f66;
+    }
+
+    #scrollArea {
+      position: absolute;
+      top: 56px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+      display: none;
+    }
+
+    #center-line {
+      position: absolute;
+      top: 40%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 80, 80, 0.6);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    #text {
+      position: relative;
+      padding: 50vh 6% 90vh 6%;
+      font-size: 42px;
+      line-height: 1.5;
+      font-weight: 600;
+      transition: transform 0.1s linear, font-size 0.1s;
+    }
+
+    #text.mirror {
+      transform: scaleX(-1);
+    }
+
+    #text p {
+      margin: 0 0 1em 0;
+    }
+
+    #text code {
+      color: #888;
+      font-size: 0.5em;
+      display: block;
+      margin-bottom: 0.2em;
+      background: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="controls">
+    <button id="menuBtn">☰ Menu</button>
+    <span id="currentTitle" style="color:#888;"></span>
+    <button id="playBtn">▶ Play</button>
+    <button id="resetBtn">⟲ Reset</button>
+    <label>Speed <input type="range" id="speed" min="1" max="10" value="2"></label>
+    <label>Font <input type="range" id="fontSize" min="24" max="72" value="42"></label>
+    <button id="mirrorBtn">Mirror</button>
+  </div>
+
+  <div id="menu">
+    <h1>Select a script</h1>
+    <div id="menuList">Loading catalog.json…</div>
+  </div>
+
+  <div id="scrollArea">
+    <div id="center-line"></div>
+    <div id="text"></div>
+  </div>
+
+  <script>
+    const textEl = document.getElementById('text');
+    const scrollArea = document.getElementById('scrollArea');
+    const menuEl = document.getElementById('menu');
+    const menuList = document.getElementById('menuList');
+    const menuBtn = document.getElementById('menuBtn');
+    const currentTitle = document.getElementById('currentTitle');
+    const playBtn = document.getElementById('playBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const speedSlider = document.getElementById('speed');
+    const fontSlider = document.getElementById('fontSize');
+    const mirrorBtn = document.getElementById('mirrorBtn');
+
+    let playing = false;
+    let pos = 0;
+    let rafId = null;
+
+    // ---- Menu / loading ----
+    async function loadManifest() {
+      try {
+        const res = await fetch('catalog.jsonl', { cache: 'no-store' });
+        if (!res.ok) throw new Error(res.status);
+        const text = await res.text();
+        const scripts = text.split('\n')
+          .map(l => l.trim())
+          .filter(Boolean)
+          .map(l => JSON.parse(l));
+        renderMenu(scripts);
+      } catch (e) {
+        menuList.innerHTML = '<p class="err">Could not load scripts.jsonl (' + e.message + '). '
+          + 'Run node generate-manifest.js first, and serve via a local server (file:// blocks fetch).</p>';
+      }
+    }
+
+    function renderMenu(scripts) {
+      menuList.innerHTML = '';
+
+      // preserve manifest order, but cluster by group
+      const groups = [];
+      const groupIndex = {};
+      scripts.forEach(s => {
+        const g = s.group || s.title;
+        if (!(g in groupIndex)) {
+          groupIndex[g] = groups.length;
+          groups.push({ group: g, items: [] });
+        }
+        groups[groupIndex[g]].items.push(s);
+      });
+
+      groups.forEach(g => {
+        const heading = document.createElement('div');
+        heading.className = 'group-title';
+        heading.textContent = g.group;
+        menuList.appendChild(heading);
+
+        g.items.forEach((s, i) => {
+          const btn = document.createElement('button');
+          const isOverview = i === 0; // first item in the group is the main/overview entry
+          btn.className = 'script-item' + (isOverview ? '' : ' sub');
+          btn.textContent = s.title;
+          btn.addEventListener('click', () => loadScript(s));
+          menuList.appendChild(btn);
+        });
+      });
+    }
+
+    async function loadScript(s) {
+      try {
+        const res = await fetch(s.file, { cache: 'no-store' });
+        if (!res.ok) throw new Error(res.status);
+        const md = await res.text();
+        textEl.innerHTML = marked.parse(md);
+        currentTitle.textContent = s.group && s.group !== s.title ? `${s.group} — ${s.title}` : (s.title || s.id);
+        menuEl.style.display = 'none';
+        scrollArea.style.display = 'block';
+        resetScroll();
+      } catch (e) {
+        alert('Could not load ' + s.file + ': ' + e.message);
+      }
+    }
+
+    menuBtn.addEventListener('click', () => {
+      playing = false;
+      playBtn.textContent = '▶ Play';
+      menuEl.style.display = 'block';
+      scrollArea.style.display = 'none';
+    });
+
+    // ---- Teleprompter controls ----
+    fontSlider.addEventListener('input', () => {
+      textEl.style.fontSize = fontSlider.value + 'px';
+    });
+
+    mirrorBtn.addEventListener('click', () => {
+      textEl.classList.toggle('mirror');
+      mirrorBtn.classList.toggle('active');
+    });
+
+    function step() {
+      if (!playing) return;
+      const speed = parseFloat(speedSlider.value) * 0.6;
+      pos += speed;
+      const maxScroll = textEl.scrollHeight;
+      if (pos >= maxScroll) {
+        pos = maxScroll;
+        playing = false;
+        playBtn.textContent = '▶ Play';
+      }
+      applyTransform();
+      rafId = requestAnimationFrame(step);
+    }
+
+    function applyTransform() {
+      textEl.style.transform = (textEl.classList.contains('mirror') ? 'scaleX(-1) ' : '') + 'translateY(-' + pos + 'px)';
+    }
+
+    function resetScroll() {
+      pos = 0;
+      applyTransform();
+    }
+
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+      if (playing) rafId = requestAnimationFrame(step);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      playing = false;
+      playBtn.textContent = '▶ Play';
+      resetScroll();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        playBtn.click();
+      }
+    });
+
+    loadManifest();
+  </script>
+
+</body>
+
+</html>
