@@ -315,6 +315,17 @@
       applyTransform();
     }
 
+    function nudge(delta) {
+      const maxScroll = textEl.scrollHeight;
+      pos = Math.min(maxScroll, Math.max(0, pos + delta));
+      applyTransform();
+    }
+
+    scrollArea.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      nudge(e.deltaY);
+    }, { passive: false });
+
     playBtn.addEventListener('click', () => {
       playing = !playing;
       playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
@@ -331,6 +342,12 @@
       if (e.code === 'Space') {
         e.preventDefault();
         playBtn.click();
+      } else if (e.code === 'ArrowUp') {
+        e.preventDefault();
+        nudge(-60);
+      } else if (e.code === 'ArrowDown') {
+        e.preventDefault();
+        nudge(60);
       }
     });
 
