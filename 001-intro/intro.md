@@ -19,7 +19,7 @@ What will be covered by this serie,
  - Setting up an develepment environment
  - How to use each service
  - Setting up a workflow
- - Where to find help and 
+ - Where to find help and get more information
 
 
 [0:45–1:20] TARGET GROUP
