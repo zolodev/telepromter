@@ -10,17 +10,34 @@ Hi!
 
 Thank you for tuning in to this tutorial of Getting Started with ICE Connect. 
 
+[Switch slide]
 I am Tobias Jonsson and I am the Solution Architect here at ICE Connect DC and will be guiding you through our services and how to use them.
 
+Who am I?
+
+I have a background working within the industry over 18 years.
+
+I started my journey at the age of 12 and have been developing ever since.
+
+I am pragmatic and resourceful.
+
+If you want to get in contact with me please reach out to me via
+ - Github,
+ - LinkedIn or
+ - email
+
+[Switch slide]
 
 [0:15–0:45] OVERVIEW
-What will be covered by this serie,
- - Overview over the services
+Here is a brief overview what we will cover in this serie.
+The modules we will cover
+ - Intro a brief introduction
+ - Overview over the services and prerequsites
+ - Basic Kubernetes
  - Setting up an develepment environment
- - How to use each service
- - Setting up a workflow
- - Where to find help and get more information
-
+ - Setting up an automated workflow (build, sign and deploy)
+ - Putting it all together
+ - Outro a brief summery 
 
 [0:45–1:20] TARGET GROUP
 This tutorials is to clarify how to get started using ICE Connect as a service and formost towards beginners.
