@@ -10,7 +10,8 @@ Hi!
 
 Thank you for tuning in to this tutorial of Getting Started with ICE Connect. 
 
-[Switch slide]
+> Switch slide
+
 I am Tobias Jonsson and I am the Solution Architect here at ICE Connect DC and will be guiding you through our services and how to use them.
 
 Who am I?
@@ -26,33 +27,38 @@ If you want to get in contact with me please reach out to me via
  - LinkedIn or
  - email
 
-[Switch slide]
+> Switch slide
+
 
 [0:15–0:45] OVERVIEW
+
 Here is a brief overview what we will cover in this serie.
-The modules we will cover
- - Intro a brief introduction
- - Overview over the services and prerequsites
- - Basic Kubernetes
+The modules:
+ - A brief introduction to this tutorial
+ - An overview over the services and prerequsites
+ - Basic Kubernetes from an ICE Connect perspective
  - Setting up an develepment environment
- - Setting up an automated workflow (build, sign and deploy)
+ - Setting up an automated workflow (build, sign and deploy an image)
  - Putting it all together
- - Outro a brief summery 
+ - A brief summery 
 
 [0:45–1:20] TARGET GROUP
+
 This tutorials is to clarify how to get started using ICE Connect as a service and formost towards beginners.
 
 
 [1:20–1:45] WHAT TO EXPECT
+
 And what you can expect from this tutorial is that my goal is to keep each 
 video tutorial of a specific services or topic short and easy to follow.
 
 However, I will not go into any details of each service, there are far better
-tutorials of how to use each specific services on the internet if you want to 
-know more. These tutorials focus is scoped to get you up and running on 
+tutorials of how to use each specific services created by other great content providers.
+
+The focus of these tutorials is to help you get you up and running on 
 ICE Connect and a brief introduction to each service.
 
 
 [1:45–2:00] CLOSE
-In the next video we will browser and give you an overview of the services 
-ICE Connect provides, what each service is and how to use each one.
+In the next video we will browser and give you an overview over the services 
+ICE Connect provides, what each service is and why you should use them.
