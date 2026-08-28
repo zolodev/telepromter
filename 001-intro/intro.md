@@ -12,16 +12,16 @@ Thank you for tuning in to this tutorial of Getting Started with ICE Connect.
 
 > Switch slide
 
-I am Tobias Jonsson and I am the Solution Architect here at ICE Connect and will be guiding you through our services and how to use them.
+I am Tobias Jonsson and I am the Solution Architect here at ICE Connect and I will be guiding you through our services and how to use them.
 
 > The problem
 
 When I started with ICE Connect, I felt overwhelmed by all the services provided
-in the portal. Where should I begin?
+in the portal. And I wonder where should I begin?
 
 > The solution
 
-But now when I have been working with these services, I realized that it is 
+But now when I have been working with these services for some time, I realized that it is 
 a steep curve to understand everything and how it is used and why we should use
 the services.
 
@@ -29,7 +29,7 @@ This is why I thought it to be a good idea to give an introduction to anyone
 that is new to ICE Connect, to explain what the services are and how to get up and running with each service.
 
 By the end of this serie, you should have a brief understanding over the
-services, why and how you can use them.
+services, why and how to use them.
 
 
 And if you want to contact me, please reach out to me via
