@@ -14,15 +14,25 @@ Thank you for tuning in to this tutorial of Getting Started with ICE Connect.
 
 I am Tobias Jonsson and I am the Solution Architect here at ICE Connect DC and will be guiding you through our services and how to use them.
 
-Who am I?
+> The problem
 
-I have a background working within the industry over 18 years.
+When I started with ICE Connect, I felt overwhelmed by all the services provided
+in the portal. Where should I begin?
 
-I started my journey at the age of 12 and have been developing ever since.
+> The solution
 
-I am pragmatic and resourceful.
+But now when I have been working with these services, I realized that it is 
+a steep curve to understand everything and how it is used and why we should use
+the services.
 
-If you want to contact me, please reach out to me via
+This is why I thought it to be a good idea to give an introduction to anyone
+that is new to ICE Connect, to explain what the services are and how to get up and running with each service.
+
+By the end of this serie, you should have a brief understanding over the
+services, why and how you can use them.
+
+
+And if you want to contact me, please reach out to me via
  - Github,
  - LinkedIn or
  - email
@@ -34,13 +44,15 @@ If you want to contact me, please reach out to me via
 
 Here is a brief overview what we will cover in this serie.
 The modules:
- - A brief introduction to this serie
+ - A brief introduction to this serie (this video)
  - An overview over the services and prerequsites
  - Basic Kubernetes from an ICE Connect perspective
  - Setting up an develepment environment
- - Setting up an automated workflow (build, sign and deploy an image)
+ - Automated workflow (build, sign and deploy an image)
  - Putting it all together
  - A brief summery 
+
+> B-Roll - Show an example of the portal, the services overview and a build using make deploy
 
 [0:45–1:20] TARGET GROUP
 
