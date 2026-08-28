@@ -16,20 +16,20 @@ I am Tobias Jonsson and I am the Solution Architect here at ICE Connect and I wi
 
 > The problem
 
-When I started with ICE Connect, I felt overwhelmed by all the services provided
+When I first started using ICE Connect, I felt overwhelmed by all the services provided
 in the portal. And I wonder where should I begin?
 
 > The solution
 
 But now when I have been working with these services for some time, I realized that it is 
-a steep curve to understand everything and how it is used and why we should use
+a steep learning curve to understand everything and how it is used and why we should use
 the services.
 
 This is why I thought it to be a good idea to give an introduction to anyone
 that is new to ICE Connect, to explain what the services are and how to get up and running with each service.
 
 By the end of this serie, you should have a brief understanding over the
-services, why and how to use them.
+services and why and how to use them.
 
 
 And if you want to contact me, please reach out to me via
@@ -51,7 +51,7 @@ The modules:
  - Setting up an develepment environment
  - Automated workflow (build, sign and deploy an image)
  - Putting it all together
- - A brief summery 
+ - We end the serie with a brief summery 
 
 > B-Roll - Show an example of the portal, the services overview and a build using make deploy
 
@@ -68,11 +68,12 @@ video tutorial of a specific service or topic short and easy to follow.
 However, I will not go into any details of each service, there are far better
 tutorials of how to use each specific service created by other great content creators.
 
-The focus of these tutorials is to help you get you up and running on 
+The focus of these tutorials is to help you get up and running on 
 ICE Connect and give you a brief introduction to each service.
 
 
 [1:45–2:00] CLOSE
+
 In the next video we will browser and give you an overview over the services 
 that ICE Connect provides, what each service is and why you should use them.
 
